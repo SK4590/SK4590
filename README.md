@@ -22,4 +22,5 @@
 
 - **Studying** **Computer Science Engineering** at **VIT Vellore**
 - **Building** full-stack projects with the **MERN Stack** (`MongoDB` · `Express` · `React` · `Node.js`)
-- **Practicing** DSA via **Striver's A2Z DSA Sheet** — **300+ questions** solved on LeetCode
+- **Practicing** DSA via **Striver's A2Z DSA Sheet**
+- **Solved** **300+ problems** on LeetCode using **C++**
