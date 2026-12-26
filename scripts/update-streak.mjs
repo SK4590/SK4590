@@ -235,7 +235,7 @@ async function fetchStatsCard(mode) {
   if (!svg.includes('<svg') || svg.includes('Something went wrong')) {
     throw new Error(`Invalid stats SVG returned (${mode})`);
   }
-  return svg.replaceAll('Contributed to (last year):', 'Contributed to:');
+  return svg.replaceAll('Contributed to (last year):', 'Collaborations:');
 }
 
 const stats = await getStats();
