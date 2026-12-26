@@ -32,9 +32,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=24&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&border_radius=12" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=24&bg_color=45%2CE4F2F8%2CF6FBFD&border_color=B8DCE9&title_color=1B4965&icon_color=2B7A94&text_color=2C566E&border_radius=12" />
-  <img alt="GitHub Stats" src="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=24&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&border_radius=12" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
+  <img alt="GitHub Stats" src="./assets/stats-dark.svg" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" />
