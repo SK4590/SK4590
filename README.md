@@ -24,3 +24,31 @@
 - **Building** full-stack projects with the **MERN Stack** (`MongoDB` · `Express` · `React` · `Node.js`)
 - **Practicing** DSA via **Striver's A2Z DSA Sheet**
 - **Solved** **300+ problems** on LeetCode using **C++**
+
+<br />
+
+### Activity
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&bg_color=09131C&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&ring_color=87C1D5&border_radius=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&bg_color=EBF5FA&border_color=B8DCE9&title_color=1B4965&icon_color=2B7A94&text_color=2C566E&ring_color=2B7A94&border_radius=12" />
+  <img alt="GitHub Stats" src="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&bg_color=09131C&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&ring_color=87C1D5&border_radius=12" height="165" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&bg_color=09131C&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&bg_color=EBF5FA&border_color=B8DCE9&title_color=1B4965&text_color=2C566E&border_radius=12" />
+  <img alt="Top Languages" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&bg_color=09131C&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" height="165" />
+</picture>
+
+<br />
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=SK4590&background=09131C&border=1E3F54&stroke=1E3F54&ring=87C1D5&fire=87C1D5&currStreakNum=F0F8FB&sideNums=F0F8FB&currStreakLabel=87C1D5&sideLabels=B2D1DE&dates=7A9BAE&border_radius=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=SK4590&background=EBF5FA&border=B8DCE9&stroke=B8DCE9&ring=2B7A94&fire=2B7A94&currStreakNum=091E2C&sideNums=091E2C&currStreakLabel=1B4965&sideLabels=2C566E&dates=52798E&border_radius=12" />
+  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=SK4590&background=09131C&border=1E3F54&stroke=1E3F54&ring=87C1D5&fire=87C1D5&currStreakNum=F0F8FB&sideNums=F0F8FB&currStreakLabel=87C1D5&sideLabels=B2D1DE&dates=7A9BAE&border_radius=12" />
+</picture>
+
+</div>
