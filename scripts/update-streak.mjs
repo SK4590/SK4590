@@ -241,19 +241,44 @@ async function fetchStatsCard(mode) {
 const stats = await getStats();
 const assetsDir = path.resolve(process.cwd(), 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
-fs.writeFileSync(path.join(assetsDir, 'streak-dark.svg'), renderSvg(stats, 'dark'), 'utf8');
-fs.writeFileSync(path.join(assetsDir, 'streak-light.svg'), renderSvg(stats, 'light'), 'utf8');
+
+let changed = false;
+function writeIfChanged(filePath, nextContent) {
+  const prev = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : null;
+  if (prev !== nextContent) {
+    fs.writeFileSync(filePath, nextContent, 'utf8');
+    changed = true;
+  }
+}
+
+writeIfChanged(path.join(assetsDir, 'streak-dark.svg'), renderSvg(stats, 'dark'));
+writeIfChanged(path.join(assetsDir, 'streak-light.svg'), renderSvg(stats, 'light'));
 
 try {
   const [statsDark, statsLight] = await Promise.all([
     fetchStatsCard('dark'),
     fetchStatsCard('light'),
   ]);
-  fs.writeFileSync(path.join(assetsDir, 'stats-dark.svg'), statsDark, 'utf8');
-  fs.writeFileSync(path.join(assetsDir, 'stats-light.svg'), statsLight, 'utf8');
+  writeIfChanged(path.join(assetsDir, 'stats-dark.svg'), statsDark);
+  writeIfChanged(path.join(assetsDir, 'stats-light.svg'), statsLight);
   console.log('Updated stats SVGs');
 } catch (err) {
   console.warn(`Skipping stats SVG update: ${err.message}`);
+}
+
+if (changed) {
+  const readmePath = path.resolve(process.cwd(), 'README.md');
+  if (fs.existsSync(readmePath)) {
+    const version = Math.floor(Date.now() / 1000);
+    const prevReadme = fs.readFileSync(readmePath, 'utf8');
+    const nextReadme = prevReadme.replace(
+      /(assets\/(?:stats|streak)-(?:dark|light)\.svg)\?v=\d+/g,
+      `$1?v=${version}`
+    );
+    if (nextReadme !== prevReadme) {
+      fs.writeFileSync(readmePath, nextReadme, 'utf8');
+    }
+  }
 }
 
 console.log(
