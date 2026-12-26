@@ -45,9 +45,9 @@
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg" />
-  <img alt="GitHub Streak" src="./assets/streak-dark.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg?v=2" />
+  <img alt="GitHub Streak" src="./assets/streak-dark.svg?v=2" />
 </picture>
 
 </div>
