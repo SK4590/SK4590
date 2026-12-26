@@ -223,6 +223,7 @@ async function fetchStatsCard(mode) {
     icon_color: isDark ? '87C1D5' : '2B7A94',
     text_color: isDark ? 'B2D1DE' : '2C566E',
     border_radius: '12',
+    disable_animations: 'true',
   });
   const url = `https://github-readme-stats-fast.vercel.app/api?${params.toString()}`;
   const res = await fetch(url, {
