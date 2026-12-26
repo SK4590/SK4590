@@ -32,22 +32,22 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues,contribs&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=30&bg_color=45,09131C,133042&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&border_radius=12" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues,contribs&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=30&bg_color=45,E4F2F8,F6FBFD&border_color=B8DCE9&title_color=1B4965&icon_color=2B7A94&text_color=2C566E&border_radius=12" />
-  <img alt="GitHub Stats" src="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues,contribs&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=30&bg_color=45,09131C,133042&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&border_radius=12" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues%2Ccontribs&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=30&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&border_radius=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues%2Ccontribs&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=30&bg_color=45%2CE4F2F8%2CF6FBFD&border_color=B8DCE9&title_color=1B4965&icon_color=2B7A94&text_color=2C566E&border_radius=12" />
+  <img alt="GitHub Stats" src="https://github-readme-stats-fast.vercel.app/api?username=SK4590&show_icons=true&include_all_commits=true&hide=issues%2Ccontribs&hide_rank=true&custom_title=GitHub%20Stats&card_width=380&line_height=30&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&icon_color=87C1D5&text_color=B2D1DE&border_radius=12" />
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45,09131C,133042&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45,E4F2F8,F6FBFD&border_color=B8DCE9&title_color=1B4965&text_color=2C566E&border_radius=12" />
-  <img alt="Languages Used" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45,09131C,133042&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45%2CE4F2F8%2CF6FBFD&border_color=B8DCE9&title_color=1B4965&text_color=2C566E&border_radius=12" />
+  <img alt="Languages Used" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12" />
 </picture>
 
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=SK4590&card_width=764&card_height=170&background=45,09131C,133042&border=1E3F54&stroke=1E3F54&ring=87C1D5&fire=87C1D5&currStreakNum=F0F8FB&sideNums=F0F8FB&currStreakLabel=87C1D5&sideLabels=B2D1DE&dates=7A9BAE&border_radius=12" />
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=SK4590&card_width=764&card_height=170&background=45,E4F2F8,F6FBFD&border=B8DCE9&stroke=B8DCE9&ring=2B7A94&fire=2B7A94&currStreakNum=091E2C&sideNums=091E2C&currStreakLabel=1B4965&sideLabels=2C566E&dates=52798E&border_radius=12" />
-  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=SK4590&card_width=764&card_height=170&background=45,09131C,133042&border=1E3F54&stroke=1E3F54&ring=87C1D5&fire=87C1D5&currStreakNum=F0F8FB&sideNums=F0F8FB&currStreakLabel=87C1D5&sideLabels=B2D1DE&dates=7A9BAE&border_radius=12" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=SK4590&card_width=764&card_height=170&background=45%2C09131C%2C133042&border=1E3F54&stroke=1E3F54&ring=87C1D5&fire=87C1D5&currStreakNum=F0F8FB&sideNums=F0F8FB&currStreakLabel=87C1D5&sideLabels=B2D1DE&dates=7A9BAE&border_radius=12" />
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=SK4590&card_width=764&card_height=170&background=45%2CE4F2F8%2CF6FBFD&border=B8DCE9&stroke=B8DCE9&ring=2B7A94&fire=2B7A94&currStreakNum=091E2C&sideNums=091E2C&currStreakLabel=1B4965&sideLabels=2C566E&dates=52798E&border_radius=12" />
+  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=SK4590&card_width=764&card_height=170&background=45%2C09131C%2C133042&border=1E3F54&stroke=1E3F54&ring=87C1D5&fire=87C1D5&currStreakNum=F0F8FB&sideNums=F0F8FB&currStreakLabel=87C1D5&sideLabels=B2D1DE&dates=7A9BAE&border_radius=12" />
 </picture>
 
 </div>
