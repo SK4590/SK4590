@@ -6,24 +6,16 @@ const START_YEAR = 2024;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function formatDate(iso, includeYear = false) {
+function parseUtcDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
-  return includeYear ? `${MONTHS[m - 1]} ${d}, ${y}` : `${MONTHS[m - 1]} ${d}`;
+  return new Date(Date.UTC(y, m - 1, d));
 }
 
-function formatRange(start, end) {
-  if (!start || !end) return '—';
-  const sy = start.slice(0, 4);
-  const ey = end.slice(0, 4);
-  if (sy !== ey) {
-    return `${formatDate(start, true)} – ${formatDate(end, true)}`;
-  }
-  if (start === end) return formatDate(start);
-  return `${formatDate(start)} – ${formatDate(end)}`;
+function toIso(date) {
+  return date.toISOString().slice(0, 10);
 }
 
-async function fetchYear(year) {
-  const url = `https://github.com/users/${USERNAME}/contributions?from=${year}-01-01&to=${year}-12-31`;
+async function fetchContributions(url) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'SK4590-profile-updater' },
   });
@@ -31,6 +23,9 @@ async function fetchYear(year) {
     throw new Error(`Failed to fetch ${url}: ${res.status}`);
   }
   const html = await res.text();
+
+  const totalMatch = html.match(/(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year/i);
+  const headerTotal = totalMatch ? Number(totalMatch[1].replace(/,/g, '')) : null;
 
   const tipMap = new Map();
   const tipRegex = /for="([^"]+)"[^>]*>([^<]+)</g;
@@ -50,10 +45,10 @@ async function fetchYear(year) {
     const count = tipMap.get(id) ?? 0;
     days.push({ date, level, count });
   }
-  return days;
+  return { days, headerTotal };
 }
 
-async function getStats() {
+async function getContributionData() {
   const now = new Date();
   const todayIso = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kolkata',
@@ -63,10 +58,21 @@ async function getStats() {
   }).format(now);
   const currentYear = Number(todayIso.slice(0, 4));
 
+  // Fetch rolling last-year calendar directly from GitHub
+  const rolling = await fetchContributions(`https://github.com/users/${USERNAME}/contributions`);
+  const rollingDays = rolling.days
+    .filter((d) => d.date <= todayIso)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const lastYearTotal =
+    rolling.headerTotal ?? rollingDays.reduce((sum, d) => sum + d.count, 0);
+
+  // Also fetch full history for current/longest streak
   const dayMap = new Map();
   for (let yr = START_YEAR; yr <= currentYear; yr++) {
-    const yrDays = await fetchYear(yr);
-    for (const d of yrDays) {
+    const { days } = await fetchContributions(
+      `https://github.com/users/${USERNAME}/contributions?from=${yr}-01-01&to=${yr}-12-31`
+    );
+    for (const d of days) {
       if (d.date <= todayIso) {
         dayMap.set(d.date, d);
       }
@@ -74,139 +80,134 @@ async function getStats() {
   }
 
   const sorted = [...dayMap.values()].sort((a, b) => a.date.localeCompare(b.date));
-  const totalContributions = sorted.reduce((sum, d) => sum + d.count, 0);
-  const firstActive = sorted.find((d) => d.count > 0)?.date ?? todayIso;
-
-  let longest = { len: 0, start: null, end: null };
-  let runLen = 0;
-  let runStart = null;
+  let longest = 0;
+  let run = 0;
   for (const d of sorted) {
     if (d.count > 0) {
-      if (runLen === 0) runStart = d.date;
-      runLen += 1;
-      if (runLen >= longest.len) {
-        longest = { len: runLen, start: runStart, end: d.date };
-      }
+      run += 1;
+      if (run > longest) longest = run;
     } else {
-      runLen = 0;
-      runStart = null;
+      run = 0;
     }
   }
 
-  let current = { len: 0, start: null, end: null };
+  let current = 0;
   let idx = sorted.length - 1;
-  if (idx >= 0 && sorted[idx].count === 0) {
+  if (idx >= 0 && sorted[idx].count === 0) idx -= 1;
+  while (idx >= 0 && sorted[idx].count > 0) {
+    current += 1;
     idx -= 1;
   }
-  if (idx >= 0 && sorted[idx].count > 0) {
-    const end = sorted[idx].date;
-    let start = end;
-    let len = 0;
-    while (idx >= 0 && sorted[idx].count > 0) {
-      start = sorted[idx].date;
-      len += 1;
-      idx -= 1;
-    }
-    current = { len, start, end };
-  }
 
-  return {
-    totalContributions,
-    firstActive,
-    current,
-    longest,
-  };
+  return { rollingDays, lastYearTotal, current, longest };
 }
 
-function renderSvg(stats, mode) {
+function renderContribSvg(data, mode) {
   const isDark = mode === 'dark';
   const c = isDark
     ? {
         bgStart: '#09131C',
         bgEnd: '#133042',
         border: '#1E3F54',
-        tileBg: '#0C1B27',
-        tileBorder: '#1A384B',
-        heroBg: '#102838',
-        heroBorder: '#2D647D',
         title: '#87C1D5',
+        sub: '#B2D1DE',
         muted: '#7A9BAE',
-        label: '#B2D1DE',
-        num: '#F0F8FB',
-        accent: '#87C1D5',
-        ringTrack: '#1A394C',
+        levels: ['#112534', '#1E4C64', '#337996', '#5BA3BD', '#87C1D5'],
       }
     : {
         bgStart: '#E4F2F8',
         bgEnd: '#F6FBFD',
         border: '#B8DCE9',
-        tileBg: '#F4FAFD',
-        tileBorder: '#C7E3EE',
-        heroBg: '#EAF5FA',
-        heroBorder: '#7BB8CE',
         title: '#1B4965',
+        sub: '#2C566E',
         muted: '#52798E',
-        label: '#2C566E',
-        num: '#091E2C',
-        accent: '#2B7A94',
-        ringTrack: '#CDE4EE',
+        levels: ['#DCEEF5', '#A7D5E5', '#6FB6CC', '#3B8EA8', '#1B4965'],
       };
 
-  const { totalContributions, firstActive, current, longest } = stats;
+  const { rollingDays, lastYearTotal, current, longest } = data;
+  const firstDate = parseUtcDate(rollingDays[0].date);
+  const firstSunday = new Date(firstDate);
+  firstSunday.setUTCDate(firstSunday.getUTCDate() - firstSunday.getUTCDay());
 
-  const milestones = [7, 14, 30, 60, 100, 180, 365];
-  const target = milestones.find((m) => current.len < m) ?? 365;
-  const pct = current.len === 0 ? 0 : Math.max(0.12, Math.min(1, current.len / target));
-  const r = 28;
-  const circ = 2 * Math.PI * r;
-  const dashOffset = (circ * (1 - pct)).toFixed(2);
+  const weeks = [];
+  const cells = [];
+  let prevMonth = -1;
+  let lastLabelCol = -10;
+  const monthLabels = [];
 
-  const totalRange = `${formatDate(firstActive, true)} – Present`;
-  const currRange = current.len > 0 ? formatRange(current.start, current.end) : 'No active streak';
-  const longRange = longest.len > 0 ? formatRange(longest.start, longest.end) : '—';
+  for (const d of rollingDays) {
+    const dt = parseUtcDate(d.date);
+    const diffDays = Math.round((dt - firstSunday) / 86400000);
+    const col = Math.floor(diffDays / 7);
+    const row = dt.getUTCDay();
+
+    if (row === 0 || weeks[col] === undefined) {
+      weeks[col] = dt;
+    }
+
+    const x = 53 + col * 14;
+    const y = 62 + row * 13;
+    const fill = c.levels[Math.min(4, Math.max(0, d.level))];
+    cells.push(
+      `  <rect x="${x}" y="${y}" width="11" height="11" rx="2.5" fill="${fill}"><title>${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}</title></rect>`
+    );
+
+    const m = dt.getUTCMonth();
+    if (m !== prevMonth) {
+      if (col - lastLabelCol >= 3 && col <= 50) {
+        monthLabels.push({ col, label: MONTHS[m] });
+        lastLabelCol = col;
+      }
+      prevMonth = m;
+    }
+  }
 
   const fontSans = "'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 165" width="816" height="165" role="img" aria-label="Contribution Streak for ${USERNAME}">
+  const monthSvg = monthLabels
+    .map(
+      ({ col, label }) =>
+        `  <text x="${53 + col * 14}" y="53" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">${label}</text>`
+    )
+    .join('\n');
+
+  const legend = c.levels
+    .map(
+      (fill, i) =>
+        `<rect x="${702 + i * 13}" y="159" width="10" height="10" rx="2" fill="${fill}" />`
+    )
+    .join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 178" width="816" height="178" role="img" aria-label="Contribution Graph for ${USERNAME}">
   <defs>
     <linearGradient id="bg-${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${c.bgStart}" />
       <stop offset="100%" stop-color="${c.bgEnd}" />
     </linearGradient>
-    <pattern id="dots-${mode}" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="${c.accent}" fill-opacity="0.07" />
-    </pattern>
   </defs>
 
-  <!-- Outer Bento Shell -->
-  <rect x="0.5" y="0.5" width="815" height="164" rx="12" fill="url(#bg-${mode})" stroke="${c.border}" />
-  <rect x="1" y="1" width="814" height="163" rx="11" fill="url(#dots-${mode})" />
+  <rect x="0.5" y="0.5" width="815" height="177" rx="12" fill="url(#bg-${mode})" stroke="${c.border}" />
 
-  <!-- Card Title (matches GitHub Stats & Languages Used) -->
-  <text x="24" y="33" fill="${c.title}" font-family="${fontSans}" font-size="16" font-weight="600">Contribution Streak</text>
+  <!-- Header -->
+  <text x="24" y="31" fill="${c.title}" font-family="${fontSans}" font-size="16" font-weight="600">Contribution Graph</text>
+  <text x="792" y="31" text-anchor="end" fill="${c.sub}" font-family="${fontSans}" font-size="12.5" font-weight="500">${lastYearTotal.toLocaleString('en-US')} contributions in the last year</text>
 
-  <!-- Tile 1: Total Contributions -->
-  <rect x="20" y="48" width="240" height="98" rx="10" fill="${c.tileBg}" stroke="${c.tileBorder}" />
-  <text x="140" y="71" text-anchor="middle" fill="${c.label}" font-family="${fontSans}" font-size="12.5" font-weight="600">Total Contributions</text>
-  <text x="140" y="109" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="32" font-weight="700">${totalContributions.toLocaleString('en-US')}</text>
-  <text x="140" y="132" text-anchor="middle" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${totalRange}</text>
+  <!-- Month Labels -->
+${monthSvg}
 
-  <!-- Tile 2: Current Streak (Hero Tile) -->
-  <rect x="274" y="48" width="268" height="98" rx="10" fill="${c.heroBg}" stroke="${c.heroBorder}" />
-  <g transform="translate(334, 97)">
-    <circle cx="0" cy="0" r="${r}" fill="none" stroke="${c.ringTrack}" stroke-width="4.5" />
-    <circle cx="0" cy="0" r="${r}" fill="none" stroke="${c.accent}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOffset}" transform="rotate(-90)" />
-    <text x="0" y="8" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="24" font-weight="700">${current.len}</text>
-  </g>
-  <text x="382" y="80" fill="${c.title}" font-family="${fontSans}" font-size="13.5" font-weight="600">Current Streak</text>
-  <text x="382" y="103" fill="${c.num}" font-family="${fontSans}" font-size="16" font-weight="700">${current.len} ${current.len === 1 ? 'day' : 'days'}</text>
-  <text x="382" y="123" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${currRange}</text>
+  <!-- Weekday Labels -->
+  <text x="24" y="84" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Mon</text>
+  <text x="24" y="110" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Wed</text>
+  <text x="24" y="136" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Fri</text>
 
-  <!-- Tile 3: Longest Streak -->
-  <rect x="556" y="48" width="240" height="98" rx="10" fill="${c.tileBg}" stroke="${c.tileBorder}" />
-  <text x="676" y="71" text-anchor="middle" fill="${c.label}" font-family="${fontSans}" font-size="12.5" font-weight="600">Longest Streak</text>
-  <text x="676" y="109" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="32" font-weight="700">${longest.len}</text>
-  <text x="676" y="132" text-anchor="middle" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${longRange}</text>
+  <!-- Contribution Cells -->
+${cells.join('\n')}
+
+  <!-- Footer -->
+  <text x="24" y="167.5" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Current streak: ${current} ${current === 1 ? 'day' : 'days'} · Longest: ${longest} ${longest === 1 ? 'day' : 'days'}</text>
+  <text x="696" y="167.5" text-anchor="end" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Less</text>
+  ${legend}
+  <text x="792" y="167.5" text-anchor="end" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">More</text>
 </svg>
 `;
 }
@@ -244,7 +245,7 @@ async function fetchStatsCard(mode) {
   return svg.replaceAll('Contributed to (last year):', 'Collaborations:');
 }
 
-const stats = await getStats();
+const data = await getContributionData();
 const assetsDir = path.resolve(process.cwd(), 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
 
@@ -257,8 +258,8 @@ function writeIfChanged(filePath, nextContent) {
   }
 }
 
-writeIfChanged(path.join(assetsDir, 'streak-dark.svg'), renderSvg(stats, 'dark'));
-writeIfChanged(path.join(assetsDir, 'streak-light.svg'), renderSvg(stats, 'light'));
+writeIfChanged(path.join(assetsDir, 'contrib-dark.svg'), renderContribSvg(data, 'dark'));
+writeIfChanged(path.join(assetsDir, 'contrib-light.svg'), renderContribSvg(data, 'light'));
 
 try {
   const [statsDark, statsLight] = await Promise.all([
@@ -278,7 +279,7 @@ if (changed) {
     const version = Math.floor(Date.now() / 1000);
     const prevReadme = fs.readFileSync(readmePath, 'utf8');
     const nextReadme = prevReadme.replace(
-      /(assets\/(?:stats|streak)-(?:dark|light)\.svg)\?v=\d+/g,
+      /(assets\/(?:stats|contrib|streak)-(?:dark|light)\.svg)\?v=\d+/g,
       `$1?v=${version}`
     );
     if (nextReadme !== prevReadme) {
@@ -288,5 +289,5 @@ if (changed) {
 }
 
 console.log(
-  `Updated streak SVGs: total=${stats.totalContributions}, current=${stats.current.len}, longest=${stats.longest.len}`
+  `Updated contrib SVGs: lastYear=${data.lastYearTotal}, current=${data.current}, longest=${data.longest}`
 );
