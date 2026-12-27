@@ -13,7 +13,7 @@
   <text x="792" y="31" text-anchor="end" fill="#2C566E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">251 contributions in the last year</text>
 
   <!-- Month Labels -->
-  <text x="53" y="53" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Dec</text>
+  <text x="53" y="53" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Jan</text>
   <text x="123" y="53" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Feb</text>
   <text x="179" y="53" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Mar</text>
   <text x="235" y="53" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Apr</text>
@@ -400,7 +400,7 @@
 
   <!-- Footer -->
   <text x="24" y="167.5" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Current streak: 9 days · Longest: 9 days</text>
-  <text x="696" y="167.5" text-anchor="end" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Less</text>
-  <rect x="702" y="159" width="10" height="10" rx="2" fill="#DCEEF5" /><rect x="715" y="159" width="10" height="10" rx="2" fill="#A7D5E5" /><rect x="728" y="159" width="10" height="10" rx="2" fill="#6FB6CC" /><rect x="741" y="159" width="10" height="10" rx="2" fill="#3B8EA8" /><rect x="754" y="159" width="10" height="10" rx="2" fill="#1B4965" />
+  <text x="687" y="167.5" text-anchor="end" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">Less</text>
+  <rect x="693" y="159" width="10" height="10" rx="2" fill="#DCEEF5" /><rect x="706" y="159" width="10" height="10" rx="2" fill="#A7D5E5" /><rect x="719" y="159" width="10" height="10" rx="2" fill="#6FB6CC" /><rect x="732" y="159" width="10" height="10" rx="2" fill="#3B8EA8" /><rect x="745" y="159" width="10" height="10" rx="2" fill="#1B4965" />
   <text x="792" y="167.5" text-anchor="end" fill="#52798E" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5">More</text>
 </svg>

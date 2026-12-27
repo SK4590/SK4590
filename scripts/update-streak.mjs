@@ -153,8 +153,9 @@ function renderContribSvg(data, mode) {
     );
 
     const m = dt.getUTCMonth();
+    const dom = dt.getUTCDate();
     if (m !== prevMonth) {
-      if (col - lastLabelCol >= 3 && col <= 50) {
+      if ((col > 0 || dom <= 7) && col - lastLabelCol >= 3 && col <= 50) {
         monthLabels.push({ col, label: MONTHS[m] });
         lastLabelCol = col;
       }
@@ -174,7 +175,7 @@ function renderContribSvg(data, mode) {
   const legend = c.levels
     .map(
       (fill, i) =>
-        `<rect x="${702 + i * 13}" y="159" width="10" height="10" rx="2" fill="${fill}" />`
+        `<rect x="${693 + i * 13}" y="159" width="10" height="10" rx="2" fill="${fill}" />`
     )
     .join('');
 
@@ -205,7 +206,7 @@ ${cells.join('\n')}
 
   <!-- Footer -->
   <text x="24" y="167.5" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Current streak: ${current} ${current === 1 ? 'day' : 'days'} · Longest: ${longest} ${longest === 1 ? 'day' : 'days'}</text>
-  <text x="696" y="167.5" text-anchor="end" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Less</text>
+  <text x="687" y="167.5" text-anchor="end" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">Less</text>
   ${legend}
   <text x="792" y="167.5" text-anchor="end" fill="${c.muted}" font-family="${fontSans}" font-size="10.5">More</text>
 </svg>
