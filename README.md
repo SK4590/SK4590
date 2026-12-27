@@ -24,9 +24,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798310849" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-light.svg?v=1798310849" />
-  <img alt="GitHub Stats" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798310849" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798351698" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-light.svg?v=1798351698" />
+  <img alt="GitHub Stats" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798351698" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=380&bg_color=45%2C09131C%2C133042&border_color=1E3F54&title_color=87C1D5&text_color=B2D1DE&border_radius=12&disable_animations=true" />
@@ -37,8 +37,8 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/streak-dark.svg?v=1798310849" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/streak-light.svg?v=1798310849" />
-  <img alt="GitHub Streak" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/streak-dark.svg?v=1798310849" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/streak-dark.svg?v=1798351698" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/streak-light.svg?v=1798351698" />
+  <img alt="GitHub Streak" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/streak-dark.svg?v=1798351698" />
 </picture>
 </p>
