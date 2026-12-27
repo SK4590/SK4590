@@ -1,8 +1,8 @@
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=6" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-light.svg?v=6" />
-  <img alt="Shobit Khanna — VIT Vellore — Building Web Applications & Development Solutions" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=6" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=7" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-light.svg?v=7" />
+  <img alt="Shobit Khanna — VIT Vellore — Building Web Applications & Development Solutions" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=7" width="100%" />
 </picture>
 </p>
 
@@ -24,12 +24,12 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798369920" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-light.svg?v=1798369920" />
-  <img alt="GitHub Stats" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798369920" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798370266" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-light.svg?v=1798370266" />
+  <img alt="GitHub Stats" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/stats-dark.svg?v=1798370266" />
 </picture>&nbsp;&nbsp;&nbsp;<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=400&bg_color=0D1117&border_color=30363D&title_color=F0F6FC&text_color=C9D1D9&border_radius=12&disable_animations=true" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=400&bg_color=FFFFFF&border_color=D0D7DE&title_color=1F2328&text_color=57606A&border_radius=12&disable_animations=true" />
-  <img alt="Languages Used" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=400&bg_color=0D1117&border_color=30363D&title_color=F0F6FC&text_color=C9D1D9&border_radius=12&disable_animations=true" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=400&bg_color=0D1117&border_color=30363D&title_color=58A6FF&text_color=E6EDF3&border_radius=12&disable_animations=true" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=400&bg_color=FFFFFF&border_color=D0D7DE&title_color=0969DA&text_color=1F2328&border_radius=12&disable_animations=true" />
+  <img alt="Languages Used" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=SK4590&layout=compact&langs_count=6&custom_title=Languages%20Used&card_width=400&bg_color=0D1117&border_color=30363D&title_color=58A6FF&text_color=E6EDF3&border_radius=12&disable_animations=true" />
 </picture>
 </p>

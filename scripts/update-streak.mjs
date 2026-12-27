@@ -16,9 +16,9 @@ async function fetchStatsCard(mode) {
     line_height: '24',
     bg_color: isDark ? '0D1117' : 'FFFFFF',
     border_color: isDark ? '30363D' : 'D0D7DE',
-    title_color: isDark ? 'F0F6FC' : '1F2328',
-    icon_color: isDark ? 'E6EDF3' : '1F2328',
-    text_color: isDark ? 'C9D1D9' : '57606A',
+    title_color: isDark ? '58A6FF' : '0969DA',
+    icon_color: isDark ? '58A6FF' : '0969DA',
+    text_color: isDark ? 'E6EDF3' : '1F2328',
     border_radius: '12',
     disable_animations: 'true',
   });
