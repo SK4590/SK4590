@@ -2,7 +2,7 @@ name: Update Streak Card
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/contrib-dark.svg assets/contrib-light.svg assets/stats-dark.svg assets/stats-light.svg
+          git add README.md assets/stats-dark.svg assets/stats-light.svg
           if git diff --cached --quiet; then
             echo "No streak changes to commit."
           else
