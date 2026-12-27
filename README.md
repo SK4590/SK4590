@@ -1,8 +1,8 @@
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=4" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-light.svg?v=4" />
-  <img alt="Shobit Khanna — VIT Vellore — Building Web Applications & Development Solutions" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=4" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=5" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-light.svg?v=5" />
+  <img alt="Shobit Khanna — VIT Vellore — Building Web Applications & Development Solutions" src="https://raw.githubusercontent.com/SK4590/SK4590/main/assets/header-dark.svg?v=5" width="100%" />
 </picture>
 </p>
 
