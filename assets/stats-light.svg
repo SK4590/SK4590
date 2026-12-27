@@ -13,7 +13,7 @@
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #09090B;
+            fill: #1F2328;
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,7 +22,7 @@
           }
           
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #3F3F46;
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #57606A;
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -33,7 +33,7 @@
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #3F3F46;
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #57606A;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -46,18 +46,18 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #18181B;
+      fill: #1F2328;
       display: block;
     }
 
     .rank-circle-rim {
-      stroke: #09090B;
+      stroke: #1F2328;
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: #09090B;
+      stroke: #1F2328;
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -102,16 +102,6 @@
         </style>
 
         
-        <defs>
-          <linearGradient
-            id="gradient"
-            gradientTransform="rotate(45)"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stop-color="#FAFAFA" />,<stop offset="100%" stop-color="#F4F4F5" />
-          </linearGradient>
-        </defs>
-        
 
         <rect
           data-testid="card-bg"
@@ -119,9 +109,9 @@
           y="0.5"
           rx="12"
           height="99%"
-          stroke="#E4E4E7"
+          stroke="#D0D7DE"
           width="399"
-          fill="url(#gradient)"
+          fill="#FFFFFF"
           stroke-opacity="1"
         />
 
