@@ -1,8 +1,8 @@
 
       <svg
-        width="409"
+        width="400"
         height="165"
-        viewBox="0 0 409 165"
+        viewBox="0 0 400 165"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -120,7 +120,7 @@
           rx="12"
           height="99%"
           stroke="#B8DCE9"
-          width="408"
+          width="399"
           fill="url(#gradient)"
           stroke-opacity="1"
         />

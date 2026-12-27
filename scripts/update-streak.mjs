@@ -162,7 +162,7 @@ function renderSvg(stats, mode) {
 
   const fontSans = "'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 165" width="830" height="165" role="img" aria-label="Contribution Streak for ${USERNAME}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 165" width="816" height="165" role="img" aria-label="Contribution Streak for ${USERNAME}">
   <defs>
     <linearGradient id="bg-${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${c.bgStart}" />
@@ -174,34 +174,34 @@ function renderSvg(stats, mode) {
   </defs>
 
   <!-- Outer Bento Shell -->
-  <rect x="0.5" y="0.5" width="829" height="164" rx="12" fill="url(#bg-${mode})" stroke="${c.border}" />
-  <rect x="1" y="1" width="828" height="163" rx="11" fill="url(#dots-${mode})" />
+  <rect x="0.5" y="0.5" width="815" height="164" rx="12" fill="url(#bg-${mode})" stroke="${c.border}" />
+  <rect x="1" y="1" width="814" height="163" rx="11" fill="url(#dots-${mode})" />
 
   <!-- Card Title (matches GitHub Stats & Languages Used) -->
   <text x="24" y="33" fill="${c.title}" font-family="${fontSans}" font-size="16" font-weight="600">Contribution Streak</text>
 
   <!-- Tile 1: Total Contributions -->
-  <rect x="20" y="48" width="246" height="98" rx="10" fill="${c.tileBg}" stroke="${c.tileBorder}" />
-  <text x="143" y="71" text-anchor="middle" fill="${c.label}" font-family="${fontSans}" font-size="12.5" font-weight="600">Total Contributions</text>
-  <text x="143" y="109" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="32" font-weight="700">${totalContributions.toLocaleString('en-US')}</text>
-  <text x="143" y="132" text-anchor="middle" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${totalRange}</text>
+  <rect x="20" y="48" width="240" height="98" rx="10" fill="${c.tileBg}" stroke="${c.tileBorder}" />
+  <text x="140" y="71" text-anchor="middle" fill="${c.label}" font-family="${fontSans}" font-size="12.5" font-weight="600">Total Contributions</text>
+  <text x="140" y="109" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="32" font-weight="700">${totalContributions.toLocaleString('en-US')}</text>
+  <text x="140" y="132" text-anchor="middle" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${totalRange}</text>
 
   <!-- Tile 2: Current Streak (Hero Tile) -->
-  <rect x="280" y="48" width="270" height="98" rx="10" fill="${c.heroBg}" stroke="${c.heroBorder}" />
-  <g transform="translate(340, 97)">
+  <rect x="274" y="48" width="268" height="98" rx="10" fill="${c.heroBg}" stroke="${c.heroBorder}" />
+  <g transform="translate(334, 97)">
     <circle cx="0" cy="0" r="${r}" fill="none" stroke="${c.ringTrack}" stroke-width="4.5" />
     <circle cx="0" cy="0" r="${r}" fill="none" stroke="${c.accent}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOffset}" transform="rotate(-90)" />
     <text x="0" y="8" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="24" font-weight="700">${current.len}</text>
   </g>
-  <text x="388" y="80" fill="${c.title}" font-family="${fontSans}" font-size="13.5" font-weight="600">Current Streak</text>
-  <text x="388" y="103" fill="${c.num}" font-family="${fontSans}" font-size="16" font-weight="700">${current.len} ${current.len === 1 ? 'day' : 'days'}</text>
-  <text x="388" y="123" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${currRange}</text>
+  <text x="382" y="80" fill="${c.title}" font-family="${fontSans}" font-size="13.5" font-weight="600">Current Streak</text>
+  <text x="382" y="103" fill="${c.num}" font-family="${fontSans}" font-size="16" font-weight="700">${current.len} ${current.len === 1 ? 'day' : 'days'}</text>
+  <text x="382" y="123" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${currRange}</text>
 
   <!-- Tile 3: Longest Streak -->
-  <rect x="564" y="48" width="246" height="98" rx="10" fill="${c.tileBg}" stroke="${c.tileBorder}" />
-  <text x="687" y="71" text-anchor="middle" fill="${c.label}" font-family="${fontSans}" font-size="12.5" font-weight="600">Longest Streak</text>
-  <text x="687" y="109" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="32" font-weight="700">${longest.len}</text>
-  <text x="687" y="132" text-anchor="middle" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${longRange}</text>
+  <rect x="556" y="48" width="240" height="98" rx="10" fill="${c.tileBg}" stroke="${c.tileBorder}" />
+  <text x="676" y="71" text-anchor="middle" fill="${c.label}" font-family="${fontSans}" font-size="12.5" font-weight="600">Longest Streak</text>
+  <text x="676" y="109" text-anchor="middle" fill="${c.num}" font-family="${fontSans}" font-size="32" font-weight="700">${longest.len}</text>
+  <text x="676" y="132" text-anchor="middle" fill="${c.muted}" font-family="${fontSans}" font-size="11.5">${longRange}</text>
 </svg>
 `;
 }
@@ -215,7 +215,7 @@ async function fetchStatsCard(mode) {
     hide: 'issues',
     hide_rank: 'true',
     custom_title: 'GitHub Stats',
-    card_width: '409',
+    card_width: '400',
     line_height: '24',
     bg_color: isDark ? '45,09131C,133042' : '45,E4F2F8,F6FBFD',
     border_color: isDark ? '1E3F54' : 'B8DCE9',
