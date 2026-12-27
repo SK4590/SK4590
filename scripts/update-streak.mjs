@@ -55,8 +55,13 @@ async function fetchYear(year) {
 
 async function getStats() {
   const now = new Date();
-  const todayIso = now.toISOString().slice(0, 10);
-  const currentYear = now.getUTCFullYear();
+  const todayIso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+  const currentYear = Number(todayIso.slice(0, 4));
 
   const dayMap = new Map();
   for (let yr = START_YEAR; yr <= currentYear; yr++) {

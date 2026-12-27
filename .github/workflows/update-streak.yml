@@ -2,7 +2,7 @@ name: Update Streak Card
 
 on:
   schedule:
-    - cron: '30 0,12 * * *'
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
